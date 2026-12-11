@@ -15,11 +15,13 @@
 			"States": [
 				{
 					"Image": "imgs/actions/mute/key-on",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				},
 				{
 					"Image": "imgs/actions/mute/key-muted",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				}
 			]
 		},
@@ -42,7 +44,8 @@
 			"States": [
 				{
 					"Image": "imgs/actions/gain/key",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				}
 			]
 		},
@@ -57,11 +60,13 @@
 			"States": [
 				{
 					"Image": "imgs/actions/preset/key",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				},
 				{
 					"Image": "imgs/actions/preset/key-applied",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				}
 			]
 		},
@@ -77,12 +82,12 @@
 				{
 					"Image": "imgs/actions/device/key-on",
 					"TitleAlignment": "bottom",
-					"FontSize": 10
+					"FontSize": 12
 				},
 				{
 					"Image": "imgs/actions/device/key-off",
 					"TitleAlignment": "bottom",
-					"FontSize": 10
+					"FontSize": 12
 				}
 			]
 		},
@@ -96,7 +101,8 @@
 			"States": [
 				{
 					"Image": "imgs/actions/command/key",
-					"TitleAlignment": "bottom"
+					"TitleAlignment": "bottom",
+					"FontSize": 12
 				}
 			]
 		}

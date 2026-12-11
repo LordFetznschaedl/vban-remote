@@ -34,7 +34,7 @@ After a **Send Command** or **Preset Patch** key is pressed, the state of all vi
 | Mute   | Always sends `Mute = 1`.                    |
 | Unmute | Always sends `Mute = 0`.                    |
 
-State 0 (green) = point active, state 1 (red) = point muted.
+State 0 (speaker) = point active, state 1 (speaker with ✕) = point muted.
 
 ### Point Gain (Keypad and Dial)
 
@@ -69,7 +69,7 @@ after Matrix started and is shown as unavailable in Matrix.
 | Slot    | Slot ID. Windows device slots include the direction: `WIN1.IN` (recording), `WIN1.OUT` (playback). Other examples: `VAIO1`, `VASIO8`. |
 | Title   | *Device name* (e.g. `Game-Audeze Maxwell`, taken from the text in parentheses of the Windows name), *Slot ID* or *None*. |
 
-State 0 (green) = device running, state 1 (red) = unavailable; the title then shows `OFFLINE`,
+State 0 (heart) = device running, state 1 (broken heart) = unavailable; the title then shows `OFFLINE`,
 or `?` when Matrix did not answer.
 
 The plugin requests `Slot(<slot>).RunningStatus`, `Online` and `Device`. Windows / ASIO slots report
@@ -89,3 +89,21 @@ Output(VAIO5.OUT[1]).Name = "Stream L";
 ```
 
 See [VBAN & Matrix request reference](vban-protocol.md) for the available statements.
+
+The key image follows the selected command (Elgato Icons, files in `imgs/actions/command/`):
+
+| Command              | Image (icon)               |
+|----------------------|----------------------------|
+| Custom script        | `key.svg` (terminal)       |
+| `Command.Restart`    | `restart.svg` (refresh)    |
+| `Command.Show = 1`   | `show.svg` (view)          |
+| `Command.Show = 0`   | `hide.svg` (view-off)      |
+| `Command.Save`       | `save.svg` (save)          |
+| `Command.SaveGrid`   | `save-grid.svg` (photo-grid) |
+| `Command.ResetGrid`  | `reset-grid.svg` (reset)   |
+| `Undo`               | `undo.svg` (undo)          |
+| `Redo`               | `redo.svg` (redo)          |
+| `Command.Shutdown`   | `shutdown.svg` (power)     |
+
+To add an image for another command, add the SVG to `imgs/actions/command/` and an entry to
+`COMMAND_IMAGES` in `src/actions/send-command.ts`.
