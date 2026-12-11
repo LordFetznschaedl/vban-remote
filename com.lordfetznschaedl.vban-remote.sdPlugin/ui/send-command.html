@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<title>Send Command Settings</title>
+	<meta charset="utf-8" />
+	<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="section">Command</div>
+	<sdpi-item label="Command">
+		<sdpi-select setting="command" default="custom">
+			<option value="custom">Custom script</option>
+			<option value="Command.Restart">Restart audio engine</option>
+			<option value="Command.Show = 1">Show Matrix window</option>
+			<option value="Command.Show = 0">Hide Matrix window</option>
+			<option value="Command.Save">Save configuration</option>
+			<option value="Command.SaveGrid">Save grid</option>
+			<option value="Undo">Undo</option>
+			<option value="Redo">Redo</option>
+			<option value="Command.ResetGrid">Reset grid</option>
+			<option value="Command.Shutdown">Shutdown Matrix</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Script">
+		<sdpi-textarea setting="script" rows="5" placeholder="Point(VAIO1.IN[1],WIN1.OUT[1]).dBGain = -6.0;"></sdpi-textarea>
+	</sdpi-item>
+	<div class="hint">Custom script: one or more statements separated by <code>;</code> or new lines, see the Matrix manual (Command Line Instruction Set).</div>
+	<div class="section">Connection (all actions)</div>
+	<div id="connection"></div>
+	<script src="connection.js"></script>
+</body>
+</html>

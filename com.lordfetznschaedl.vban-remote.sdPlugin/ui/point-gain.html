@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<title>Point Gain Settings</title>
+	<meta charset="utf-8" />
+	<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="section">Routing point</div>
+	<sdpi-item label="Input Slot">
+		<sdpi-textfield setting="inSlot" placeholder="e.g. VAIO1, WIN1, ASIO128" required></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Input Ch.">
+		<sdpi-textfield setting="inChannel" placeholder="1" default="1" pattern="\d+"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Output Slot">
+		<sdpi-textfield setting="outSlot" placeholder="e.g. VAIO5, WIN1, VBAN1" required></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Output Ch.">
+		<sdpi-textfield setting="outChannel" placeholder="1" default="1" pattern="\d+"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Linked Ch.">
+		<sdpi-select setting="channels" default="1">
+			<option value="1">1 (mono)</option>
+			<option value="2">2 (stereo)</option>
+			<option value="4">4</option>
+			<option value="6">6 (5.1)</option>
+			<option value="8">8 (7.1)</option>
+		</sdpi-select>
+	</sdpi-item>
+	<div class="hint">Slot = Matrix slot ID (SUID) as shown in the grid, e.g. <code>VAIO1</code>, <code>WIN1</code>, <code>ASIO128</code>, <code>VASIO8</code>, <code>VBAN1</code>. Channels are 1-based. Linked channels control <code>IN[i+k] → OUT[j+k]</code>.</div>
+	<div class="section">Behavior</div>
+	<sdpi-item label="Key Mode">
+		<sdpi-select setting="keyMode" default="set">
+			<option value="set">Set gain</option>
+			<option value="toggle">Toggle gain A / B</option>
+			<option value="up">Gain up (+step)</option>
+			<option value="down">Gain down (-step)</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Gain A (dB)">
+		<sdpi-textfield setting="gain" placeholder="0" default="0"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Gain B (dB)">
+		<sdpi-textfield setting="gainB" placeholder="-inf" default="-inf"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Step (dB)">
+		<sdpi-textfield setting="step" placeholder="1" default="1"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Show Value">
+		<sdpi-checkbox setting="showValue" default="true"></sdpi-checkbox>
+	</sdpi-item>
+	<sdpi-item label="Dial Label">
+		<sdpi-textfield setting="label" placeholder="optional"></sdpi-textfield>
+	</sdpi-item>
+	<div class="hint">Gain range -60 … +12 dB, values at or below -60 dB are sent as <code>-inf</code>. Dial (Stream Deck +): rotate = gain ± step, press / tap = toggle mute.</div>
+	<div class="section">Connection (all actions)</div>
+	<div id="connection"></div>
+	<script src="connection.js"></script>
+</body>
+</html>

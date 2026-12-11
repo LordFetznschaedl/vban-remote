@@ -1,0 +1,128 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "VBAN-Remote",
+	"Version": "1.0.0.0",
+	"Author": "LordFetznschaedl",
+	"Actions": [
+		{
+			"Name": "Point Mute",
+			"UUID": "com.lordfetznschaedl.vban-remote.point-mute",
+			"Icon": "imgs/actions/mute/icon",
+			"Tooltip": "Mutes / unmutes routing points of VB-Audio Matrix.",
+			"PropertyInspectorPath": "ui/point-mute.html",
+			"DisableAutomaticStates": true,
+			"Controllers": ["Keypad"],
+			"States": [
+				{
+					"Image": "imgs/actions/mute/key-on",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/mute/key-muted",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Point Gain",
+			"UUID": "com.lordfetznschaedl.vban-remote.point-gain",
+			"Icon": "imgs/actions/gain/icon",
+			"Tooltip": "Sets or adjusts the gain of routing points of VB-Audio Matrix.",
+			"PropertyInspectorPath": "ui/point-gain.html",
+			"Controllers": ["Keypad", "Encoder"],
+			"Encoder": {
+				"layout": "$B1",
+				"Icon": "imgs/actions/gain/encoder",
+				"TriggerDescription": {
+					"Rotate": "Adjust gain",
+					"Push": "Toggle mute",
+					"Touch": "Toggle mute"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/gain/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Preset Patch",
+			"UUID": "com.lordfetznschaedl.vban-remote.preset-patch",
+			"Icon": "imgs/actions/preset/icon",
+			"Tooltip": "Applies, unapplies, recalls or selects a VB-Audio Matrix preset patch.",
+			"PropertyInspectorPath": "ui/preset-patch.html",
+			"DisableAutomaticStates": true,
+			"Controllers": ["Keypad"],
+			"States": [
+				{
+					"Image": "imgs/actions/preset/key",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/preset/key-applied",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Device Status",
+			"UUID": "com.lordfetznschaedl.vban-remote.device-status",
+			"Icon": "imgs/actions/device/icon",
+			"Tooltip": "Shows whether the audio device of a Matrix slot is available.",
+			"PropertyInspectorPath": "ui/device-status.html",
+			"DisableAutomaticStates": true,
+			"Controllers": ["Keypad"],
+			"States": [
+				{
+					"Image": "imgs/actions/device/key-on",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				},
+				{
+					"Image": "imgs/actions/device/key-off",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Send Command",
+			"UUID": "com.lordfetznschaedl.vban-remote.send-command",
+			"Icon": "imgs/actions/command/icon",
+			"Tooltip": "Sends a command or a request script to VB-Audio Matrix.",
+			"PropertyInspectorPath": "ui/send-command.html",
+			"Controllers": ["Keypad"],
+			"States": [
+				{
+					"Image": "imgs/actions/command/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		}
+	],
+	"Category": "VBAN-Remote",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Control VB-Audio Matrix via VBAN-TEXT: mute and gain of routing points, preset patches and custom commands.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.5"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "20",
+		"Debug": "enabled"
+	},
+	"UUID": "com.lordfetznschaedl.vban-remote"
+}

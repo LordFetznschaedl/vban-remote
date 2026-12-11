@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<title>Device Status Settings</title>
+	<meta charset="utf-8" />
+	<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="section">Device</div>
+	<sdpi-item label="Slot">
+		<sdpi-textfield setting="slot" placeholder="e.g. WIN1.OUT, WIN1.IN, VAIO1" required></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Title">
+		<sdpi-select setting="title" default="device">
+			<option value="device">Device name</option>
+			<option value="slot">Slot ID</option>
+			<option value="none">None</option>
+		</sdpi-select>
+	</sdpi-item>
+	<div class="hint">Slot ID as shown in Matrix. Windows device slots include the direction: <code>WIN1.IN</code> (recording), <code>WIN1.OUT</code> (playback). Green = device running, red = unavailable. Press the key to refresh immediately; otherwise the status is refreshed with the poll interval.</div>
+
+	<div class="section">Connection (all actions)</div>
+	<div id="connection"></div>
+	<script src="connection.js"></script>
+</body>
+</html>

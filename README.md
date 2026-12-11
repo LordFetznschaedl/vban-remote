@@ -1,4 +1,4 @@
-# Matrix Deck
+# VBAN-Remote
 
 Elgato Stream Deck plugin to control [VB-Audio Matrix](https://vb-audio.com/Matrix/) over the network using the VBAN protocol (VBAN-TEXT).
 
@@ -25,7 +25,7 @@ src/
   actions/                Stream Deck actions
   matrix/                 Matrix script helpers, shared client instance
   vban/                   VBAN-TEXT packet encoding and UDP client
-com.lordfetznschaedl.matrix-deck.sdPlugin/
+com.lordfetznschaedl.vban-remote.sdPlugin/
   manifest.json, imgs/, ui/ (property inspectors), bin/ (build output)
 assets/icons/             SVG sources of the plugin category icon and marketplace image
 documentation/

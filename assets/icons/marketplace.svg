@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2233"/>
+      <stop offset="1" stop-color="#0b0f19"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232b3d"/>
+      <stop offset="1" stop-color="#161c29"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Stream Deck style key -->
+  <rect x="56" y="56" width="400" height="400" rx="64" fill="url(#key)" stroke="#2f3a52" stroke-width="4"/>
+
+  <!-- input labels (rows) and output labels (columns) -->
+  <g fill="#64748b">
+    <rect x="96" y="148" width="22" height="8" rx="4"/>
+    <rect x="96" y="220" width="22" height="8" rx="4"/>
+    <rect x="96" y="292" width="22" height="8" rx="4"/>
+    <rect x="96" y="364" width="22" height="8" rx="4"/>
+    <rect x="150" y="96" width="8" height="22" rx="4"/>
+    <rect x="222" y="96" width="8" height="22" rx="4"/>
+    <rect x="294" y="96" width="8" height="22" rx="4"/>
+    <rect x="366" y="96" width="8" height="22" rx="4"/>
+  </g>
+
+  <!-- routing grid -->
+  <g stroke="#334155" stroke-width="4" stroke-linecap="round">
+    <path d="M136 152H400M136 224H400M136 296H400M136 368H400"/>
+    <path d="M154 134V400M226 134V400M298 134V400M370 134V400"/>
+  </g>
+
+  <!-- signal paths: input row -> crosspoint -> output column -->
+  <g stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M136 152H154V134"/>
+    <path d="M136 224H226V134"/>
+    <path d="M136 368H370V134"/>
+  </g>
+
+  <!-- idle crosspoints -->
+  <g fill="#334155">
+    <circle cx="226" cy="152" r="9"/><circle cx="298" cy="152" r="9"/><circle cx="370" cy="152" r="9"/>
+    <circle cx="154" cy="224" r="9"/><circle cx="298" cy="224" r="9"/><circle cx="370" cy="224" r="9"/>
+    <circle cx="154" cy="296" r="9"/><circle cx="226" cy="296" r="9"/><circle cx="370" cy="296" r="9"/>
+    <circle cx="154" cy="368" r="9"/><circle cx="226" cy="368" r="9"/><circle cx="298" cy="368" r="9"/>
+  </g>
+
+  <!-- active crosspoints -->
+  <g>
+    <circle cx="154" cy="152" r="44" fill="url(#glow)"/>
+    <circle cx="226" cy="224" r="44" fill="url(#glow)"/>
+    <circle cx="370" cy="368" r="44" fill="url(#glow)"/>
+    <g fill="#5eead4" stroke="#ccfbf1" stroke-width="3">
+      <circle cx="154" cy="152" r="17"/>
+      <circle cx="226" cy="224" r="17"/>
+      <circle cx="370" cy="368" r="17"/>
+    </g>
+  </g>
+
+  <!-- muted crosspoint -->
+  <g>
+    <circle cx="298" cy="296" r="17" fill="#3b1820" stroke="#f87171" stroke-width="4"/>
+    <path d="M290 288l16 16M306 288l-16 16" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

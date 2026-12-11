@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<title>Preset Patch Settings</title>
+	<meta charset="utf-8" />
+	<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<div class="section">Preset patch</div>
+	<sdpi-item label="Preset Index">
+		<sdpi-textfield setting="index" placeholder="1" pattern="\d+" required></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Operation">
+		<sdpi-select setting="operation" default="Apply">
+			<option value="Apply">Apply</option>
+			<option value="Unapply">Unapply</option>
+			<option value="Toggle">Toggle Apply / Unapply</option>
+			<option value="Recall">Recall</option>
+			<option value="Select">Select</option>
+		</sdpi-select>
+	</sdpi-item>
+	<div class="hint">Sends <code>PresetPatch[index].Operation;</code></div>
+	<div class="section">Connection (all actions)</div>
+	<div id="connection"></div>
+	<script src="connection.js"></script>
+</body>
+</html>
