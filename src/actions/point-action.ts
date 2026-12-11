@@ -2,11 +2,11 @@ import {
 	SingletonAction,
 	type DialAction,
 	type DidReceiveSettingsEvent,
-	type JsonObject,
 	type KeyAction,
 	type WillAppearEvent,
 	type WillDisappearEvent
 } from "@elgato/streamdeck";
+import type { JsonObject } from "@elgato/utils";
 
 import { matrix } from "../matrix/client";
 import { normalizeKey, pointRefFromSettings, pointSelectors, type PointRef, type PointSettings } from "../matrix/script";
@@ -57,11 +57,18 @@ export abstract class PointAction<T extends PointSettings & JsonObject> extends 
 	}
 
 	override onWillAppear(ev: WillAppearEvent<T>): Promise<void> {
+		// Only keys and dials are declared in the manifest.
+		if (ev.action.isNeoInfobar()) {
+			return Promise.resolve();
+		}
 		this.track(ev.action, ev.payload.settings);
 		return this.render(ev.action, ev.payload.settings, this.instances.get(ev.action.id)?.ref);
 	}
 
 	override onDidReceiveSettings(ev: DidReceiveSettingsEvent<T>): Promise<void> {
+		if (ev.action.isNeoInfobar()) {
+			return Promise.resolve();
+		}
 		this.track(ev.action, ev.payload.settings);
 		return this.render(ev.action, ev.payload.settings, this.instances.get(ev.action.id)?.ref);
 	}

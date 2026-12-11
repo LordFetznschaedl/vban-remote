@@ -1,4 +1,5 @@
-import streamDeck, { LogLevel, type JsonObject } from "@elgato/streamdeck";
+import streamDeck from "@elgato/streamdeck";
+import type { JsonObject } from "@elgato/utils";
 
 import { DeviceStatus } from "./actions/device-status";
 import { PointGain } from "./actions/point-gain";
@@ -7,7 +8,7 @@ import { PresetPatch } from "./actions/preset-patch";
 import { SendCommand } from "./actions/send-command";
 import { matrix } from "./matrix/client";
 
-streamDeck.logger.setLevel(LogLevel.INFO);
+streamDeck.logger.setLevel("info");
 
 // Connection settings (host, port, stream name, poll interval) are stored in the global settings,
 // they can be edited from the property inspector of every action.
@@ -23,7 +24,7 @@ streamDeck.ui.onSendToPlugin<{ event?: string }>(async (ev) => {
 	const message: JsonObject = version
 		? { event: "testResult", ok: true, text: `Connected: ${version}` }
 		: { event: "testResult", ok: false, text: `No reply from ${host}:${port} (stream "${streamName}")` };
-	await streamDeck.ui.current?.sendToPropertyInspector(message);
+	await streamDeck.ui.sendToPropertyInspector(message);
 });
 
 streamDeck.actions.registerAction(new PointMute());

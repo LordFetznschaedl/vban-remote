@@ -29,5 +29,6 @@ src/
 com.lordfetznschaedl.vban-remote.sdPlugin/
   manifest.json, imgs/, ui/ (property inspectors), bin/ (build output)
 assets/icons/             SVG sources of the plugin category icon and marketplace image
+assets/marketplace/       Marketplace thumbnail and gallery images (HTML sources, render.sh -> 1920x960 PNG)
 documentation/
 ```

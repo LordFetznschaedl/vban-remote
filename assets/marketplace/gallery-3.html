@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VBAN-Remote gallery 3</title>
+<link rel="stylesheet" href="style.css">
+<style>
+	.stack { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+	.status { display: flex; gap: 40px; --k: 210px; }
+	.status .caption { font-size: 24px; }
+	.cmds { display: grid; grid-template-columns: repeat(5, var(--k)); gap: 18px 26px; --k: 128px; }
+	.cmds .caption { margin-top: 10px; font-size: 19px; }
+	.label { font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); margin-bottom: -28px; align-self: flex-start; }
+</style>
+</head>
+<body>
+	<div class="text">
+		<div class="eyebrow"><svg viewBox="0 0 28 28"><g fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round"><path d="M11 12V16M14 9.5V18.5M17 11V17"/><path d="M8.7 8.7A7.5 7.5 0 0 0 8.7 19.3M19.3 8.7A7.5 7.5 0 0 1 19.3 19.3"/><path d="M5.87 5.87A11.5 11.5 0 0 0 5.87 22.13M22.13 5.87A11.5 11.5 0 0 1 22.13 22.13"/></g></svg>VBAN-Remote</div>
+		<h2>Device status and Matrix commands</h2>
+		<ul>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/device/icon.svg"><span><b>Know when a device drops out</b> – the heart breaks when a headset or interface goes offline</span></li>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/restart.svg" style="transform: scale(1.5)"><span><b>Restart the audio engine</b> or save, undo and show Matrix with one press</span></li>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/icon.svg"><span><b>Your own scripts</b> – send any Matrix request</span></li>
+			<li><svg viewBox="0 0 28 28" style="width: 36px; height: 36px; margin-top: 2px"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 12V16M14 9.5V18.5M17 11V17"/><path d="M8.7 8.7A7.5 7.5 0 0 0 8.7 19.3M19.3 8.7A7.5 7.5 0 0 1 19.3 19.3"/><path d="M5.87 5.87A11.5 11.5 0 0 0 5.87 22.13M22.13 5.87A11.5 11.5 0 0 1 22.13 22.13"/></g></svg><span><b>Over the network</b> via VBAN-TEXT, local or remote PC</span></li>
+		</ul>
+	</div>
+	<div class="visual">
+		<div class="stack">
+			<div class="status">
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/device/key-on.svg"><span class="t">Headset</span></div><div class="caption">Available</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/device/key-off.svg"><span class="t">OFFLINE</span></div><div class="caption">Offline</div></div>
+			</div>
+			<div class="cmds">
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/restart.svg"></div><div class="caption">Restart</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/show.svg"></div><div class="caption">Show</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/hide.svg"></div><div class="caption">Hide</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/save.svg"></div><div class="caption">Save</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/save-grid.svg"></div><div class="caption">Save grid</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/reset-grid.svg"></div><div class="caption">Reset grid</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/undo.svg"></div><div class="caption">Undo</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/redo.svg"></div><div class="caption">Redo</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/shutdown.svg"></div><div class="caption">Shutdown</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/key.svg"></div><div class="caption">Script</div></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

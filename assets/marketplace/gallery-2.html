@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VBAN-Remote gallery 2</title>
+<link rel="stylesheet" href="style.css">
+<style>
+	.stack { display: flex; flex-direction: column; align-items: center; gap: 64px; }
+	.keys { display: flex; gap: 28px; --k: 176px; }
+
+	/* Stream Deck + style touch strip with two dial segments ($B1 layout) and knobs */
+	.plus { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+	.strip { display: flex; background: #000; border: 2px solid #1d1d1d; border-radius: 22px; overflow: hidden; }
+	.seg { width: 400px; height: 200px; padding: 22px 28px; display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto 1fr auto; column-gap: 22px; }
+	.seg + .seg { border-left: 2px solid #1d1d1d; }
+	.seg .title { grid-column: 1 / 3; font-size: 22px; color: var(--muted); }
+	.seg img { grid-row: 2; width: 96px; height: 96px; align-self: center; }
+	.seg .value { grid-row: 2; align-self: center; font-size: 38px; font-weight: 600; }
+	.seg .bar { grid-column: 1 / 3; height: 10px; border-radius: 5px; background: #262626; overflow: hidden; }
+	.seg .bar i { display: block; height: 100%; background: #fff; border-radius: 5px; }
+	.knobs { display: flex; gap: 250px; }
+	.knob { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a3a3a, #121212 70%); border: 2px solid #2a2a2a; box-shadow: 0 16px 40px rgba(0, 0, 0, .8); position: relative; }
+	.knob::after { content: ""; position: absolute; left: 50%; top: 16px; width: 6px; height: 28px; margin-left: -3px; border-radius: 3px; background: #fff; }
+	.knob.b::after { transform: rotate(40deg); transform-origin: 3px 59px; }
+	.knob.a::after { transform: rotate(-30deg); transform-origin: 3px 59px; }
+</style>
+</head>
+<body>
+	<div class="text">
+		<div class="eyebrow"><svg viewBox="0 0 28 28"><g fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round"><path d="M11 12V16M14 9.5V18.5M17 11V17"/><path d="M8.7 8.7A7.5 7.5 0 0 0 8.7 19.3M19.3 8.7A7.5 7.5 0 0 1 19.3 19.3"/><path d="M5.87 5.87A11.5 11.5 0 0 0 5.87 22.13M22.13 5.87A11.5 11.5 0 0 1 22.13 22.13"/></g></svg>VBAN-Remote</div>
+		<h2>Mute and gain for any routing point</h2>
+		<ul>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/mute/icon.svg"><span><b>Toggle, mute or unmute</b> mono, stereo or multichannel points</span></li>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/icon.svg"><span><b>Set, switch or step</b> the gain from −60 to +12 dB</span></li>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/encoder.svg" style="transform: scale(1.5)"><span><b>Dials on Stream Deck +</b> turn for gain, press to mute</span></li>
+			<li><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/command/restart.svg" style="transform: scale(1.5)"><span><b>Always in sync</b> keys follow changes made in Matrix</span></li>
+		</ul>
+	</div>
+	<div class="visual">
+		<div class="stack">
+			<div class="keys">
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/mute/key-on.svg"><span class="t">Mic</span></div><div class="caption">Live</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/mute/key-muted.svg"><span class="t">Mic</span></div><div class="caption">Muted</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/key.svg"><span class="t">-6.0 dB</span></div><div class="caption">Set gain</div></div>
+				<div class="cap-wrap"><div class="key"><img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/key.svg"><span class="t">+3.0 dB</span></div><div class="caption">Step up</div></div>
+			</div>
+			<div class="plus">
+				<div class="strip">
+					<div class="seg">
+						<div class="title">Mic &gt; Stream</div>
+						<img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/encoder.svg">
+						<div class="value">-6.0 dB</div>
+						<div class="bar"><i style="width: 75%"></i></div>
+					</div>
+					<div class="seg">
+						<div class="title">Game &gt; Headset</div>
+						<img src="../../com.lordfetznschaedl.vban-remote.sdPlugin/imgs/actions/gain/encoder.svg" style="opacity: .4">
+						<div class="value" style="color: var(--muted)">MUTED</div>
+						<div class="bar"><i style="width: 67%; opacity: .4"></i></div>
+					</div>
+				</div>
+				<div class="knobs"><div class="knob a"></div><div class="knob b"></div></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

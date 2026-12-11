@@ -45,10 +45,17 @@ export class DeviceStatus extends SingletonAction<DeviceStatusSettings> {
 	}
 
 	override onWillAppear(ev: WillAppearEvent<DeviceStatusSettings>): Promise<void> {
+		// Only keys are declared in the manifest.
+		if (ev.action.isNeoInfobar()) {
+			return Promise.resolve();
+		}
 		return this.#render(this.#track(ev.action, ev.payload.settings));
 	}
 
 	override onDidReceiveSettings(ev: DidReceiveSettingsEvent<DeviceStatusSettings>): Promise<void> {
+		if (ev.action.isNeoInfobar()) {
+			return Promise.resolve();
+		}
 		return this.#render(this.#track(ev.action, ev.payload.settings));
 	}
 

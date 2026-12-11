@@ -11,7 +11,9 @@
 			"Tooltip": "Mutes / unmutes routing points of VB-Audio Matrix.",
 			"PropertyInspectorPath": "ui/point-mute.html",
 			"DisableAutomaticStates": true,
-			"Controllers": ["Keypad"],
+			"Controllers": [
+				"Keypad"
+			],
 			"States": [
 				{
 					"Image": "imgs/actions/mute/key-on",
@@ -31,7 +33,10 @@
 			"Icon": "imgs/actions/gain/icon",
 			"Tooltip": "Sets or adjusts the gain of routing points of VB-Audio Matrix.",
 			"PropertyInspectorPath": "ui/point-gain.html",
-			"Controllers": ["Keypad", "Encoder"],
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
 			"Encoder": {
 				"layout": "$B1",
 				"Icon": "imgs/actions/gain/encoder",
@@ -56,7 +61,9 @@
 			"Tooltip": "Applies, unapplies, recalls or selects a VB-Audio Matrix preset patch.",
 			"PropertyInspectorPath": "ui/preset-patch.html",
 			"DisableAutomaticStates": true,
-			"Controllers": ["Keypad"],
+			"Controllers": [
+				"Keypad"
+			],
 			"States": [
 				{
 					"Image": "imgs/actions/preset/key",
@@ -77,7 +84,9 @@
 			"Tooltip": "Shows whether the audio device of a Matrix slot is available.",
 			"PropertyInspectorPath": "ui/device-status.html",
 			"DisableAutomaticStates": true,
-			"Controllers": ["Keypad"],
+			"Controllers": [
+				"Keypad"
+			],
 			"States": [
 				{
 					"Image": "imgs/actions/device/key-on",
@@ -97,7 +106,9 @@
 			"Icon": "imgs/actions/command/icon",
 			"Tooltip": "Sends a command or a request script to VB-Audio Matrix.",
 			"PropertyInspectorPath": "ui/send-command.html",
-			"Controllers": ["Keypad"],
+			"Controllers": [
+				"Keypad"
+			],
 			"States": [
 				{
 					"Image": "imgs/actions/command/key",
@@ -112,9 +123,9 @@
 	"CodePath": "bin/plugin.js",
 	"Description": "Control VB-Audio Matrix via VBAN-TEXT: mute and gain of routing points, preset patches and custom commands.",
 	"Icon": "imgs/plugin/marketplace",
-	"SDKVersion": 2,
+	"SDKVersion": 3,
 	"Software": {
-		"MinimumVersion": "6.5"
+		"MinimumVersion": "7.1"
 	},
 	"OS": [
 		{
@@ -127,8 +138,7 @@
 		}
 	],
 	"Nodejs": {
-		"Version": "20",
-		"Debug": "enabled"
+		"Version": "24"
 	},
 	"UUID": "com.lordfetznschaedl.vban-remote"
 }

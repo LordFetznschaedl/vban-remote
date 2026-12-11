@@ -40,4 +40,20 @@ npm run watch                                   # rebuild + restart the plugin o
 ```
 
 Logs are written to `com.lordfetznschaedl.vban-remote.sdPlugin/logs`. Set the log level in
-`src/plugin.ts` to `LogLevel.DEBUG` to log every VBAN-TEXT packet sent and received.
+`src/plugin.ts` to `"debug"` to log every VBAN-TEXT packet sent and received.
+
+Requirements: Stream Deck 7.1 or later, Node.js 24 (bundled with Stream Deck), `@elgato/streamdeck` v3.
+
+## 4. Release
+
+```bash
+npm run build
+npx streamdeck validate com.lordfetznschaedl.vban-remote.sdPlugin
+npx streamdeck pack -f com.lordfetznschaedl.vban-remote.sdPlugin   # creates com.lordfetznschaedl.vban-remote.streamDeckPlugin
+```
+
+- Use the project's CLI (`npx streamdeck`, 1.6 or later); older global CLIs don't package DRM-ready plugins.
+- The manifest uses `"SDKVersion": 3`, which enables DRM protection when the package is uploaded to Maker Console.
+  With DRM the manifest must not be read at runtime and shipped files must not be modified.
+- Remove `Nodejs.Debug` from the manifest before packing (only `"enabled"`, `"break"` or Node.js arguments are valid).
+  Add `"Debug": "enabled"` locally to attach the VS Code debugger (`.vscode/launch.json`).
