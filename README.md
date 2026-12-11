@@ -16,6 +16,7 @@ Elgato Stream Deck plugin to control [VB-Audio Matrix](https://vb-audio.com/Matr
 - [Setup](documentation/setup.md): Matrix VBAN configuration, plugin connection settings, build & development
 - [Actions](documentation/actions.md): all actions and their settings
 - [VBAN & Matrix request reference](documentation/vban-protocol.md): packet format and Matrix request syntax
+- [Third-party notices](com.lordfetznschaedl.vban-remote.sdPlugin/THIRD_PARTY_NOTICES.md): licenses of bundled third-party material (Elgato Icons, Lucide)
 
 ## Project structure
 
